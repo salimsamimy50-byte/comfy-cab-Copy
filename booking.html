@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Journey | Comfy Cab Cambridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .booking-hero {
+            background: linear-gradient(120deg, #101F32, #243F5F);
+            color: white;
+            padding: 65px 0;
+            text-align: center;
+        }
+
+        .booking-hero h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            margin-bottom: 15px;
+        }
+
+        .booking-hero h1 span {
+            color: #F28C28;
+        }
+
+        .booking-hero p {
+            color: #D3DCE6;
+        }
+
+        .booking-section {
+            background: #F4F6F8;
+            padding: 70px 0;
+        }
+
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 0.8fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .booking-form-card,
+        .booking-info-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 10px 35px rgba(16,31,50,0.06);
+        }
+
+        .booking-form-card h2,
+        .booking-info-card h2 {
+            color: #172D49;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .booking-description {
+            color: #667085;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #172D49;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #DDE3EA;
+            border-radius: 7px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #172D49;
+            background: white;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #F28C28;
+            box-shadow: 0 0 0 3px rgba(242,140,40,0.12);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .booking-submit {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            margin-top: 8px;
+        }
+
+        .booking-info-card {
+            background: #172D49;
+            color: white;
+        }
+
+        .booking-info-card h2 {
+            color: white;
+        }
+
+        .booking-info-card > p {
+            color: #D3DCE6;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .booking-info-item {
+            padding: 18px 0;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .booking-info-item h3 {
+            color: #F28C28;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .booking-info-item p {
+            color: #D3DCE6;
+            font-size: 13px;
+        }
+
+        .booking-contact {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 9px;
+        }
+
+        .booking-contact p {
+            font-size: 13px;
+            color: #D3DCE6;
+            margin-bottom: 8px;
+        }
+
+        .booking-contact a {
+            color: white;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .booking-notice {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 800px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .booking-form-card,
+            .booking-info-card {
+                padding: 23px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">C</span>
+                <span>COMFY <strong>CAB</strong></span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Our Services</a>
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="booking.html" class="nav-book active">Book a Journey</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- BOOKING PAGE HEADING -->
+    <section class="booking-hero">
+        <div class="container">
+            <span class="section-label">YOUR JOURNEY STARTS HERE</span>
+
+            <h1>Book Your <span>Journey</span></h1>
+
+            <p>Tell us where you're going and we'll get back to you.</p>
+        </div>
+    </section>
+
+
+    <!-- BOOKING FORM -->
+    <section class="booking-section">
+
+        <div class="container booking-layout">
+
+            <div class="booking-form-card">
+
+                <h2>Journey Enquiry</h2>
+
+                <p class="booking-description">
+                    Complete the form below with your journey details.
+                    We'll contact you to discuss your journey and price.
+                </p>
+
+                <form id="booking-form" action="https://formspree.io/f/xljngeyn" method="POST">
+    <input type="hidden" name="_next" value="https://YOUR-WEBSITE-ADDRESS/thank-you.html">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="name">Full name *</label>
+                            <input type="text" id="name" name="name"
+                                placeholder="Your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone number *</label>
+                            <input type="tel" id="phone" name="phone"
+                                placeholder="Your contact number" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="email">Email address *</label>
+                            <input type="email" id="email" name="email"
+                                placeholder="Your email address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Journey type *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select journey type</option>
+                                <option>Local journey</option>
+                                <option>Airport transfer</option>
+                                <option>Railway station transfer</option>
+                                <option>Business travel</option>
+                                <option>Other journey</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passengers">Number of passengers *</label>
+                            <select id="passengers" name="passengers" required>
+                                <option value="">Select passengers</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                                <option>9</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="pickup">Pickup address *</label>
+                            <input type="text" id="pickup" name="pickup"
+                                placeholder="Where would you like to be collected?" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="destination">Destination *</label>
+                            <input type="text" id="destination" name="destination"
+                                placeholder="Where are you travelling to?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Journey date *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time">Pickup time *</label>
+                            <input type="time" id="time" name="time" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicle">Vehicle preference</label>
+                            <select id="vehicle" name="vehicle">
+                                <option value="">No preference</option>
+                                <option>White saloon</option>
+                                <option>Black 9-seater</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="return">Return journey?</label>
+                            <select id="return" name="return">
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="message">Additional information</label>
+                            <textarea id="message" name="message"
+                                placeholder="Return journey details, luggage, flight number or anything else we should know..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-orange booking-submit">
+                        Send Booking Enquiry →
+                    </button>
+
+                    <p class="booking-notice">
+                        Sending this enquiry does not confirm a booking.
+                        We'll contact you to discuss availability and agree
+                        the price before your journey is confirmed.
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <!-- INFORMATION PANEL -->
+            <aside class="booking-info-card">
+
+                <h2>Travel with Comfy Cab</h2>
+
+                <p>
+                    Whether you're travelling locally or planning a
+                    longer transfer, we're here to help arrange your journey.
+                </p>
+
+                <div class="booking-info-item">
+                    <h3>Local Journeys</h3>
+                    <p>Convenient journeys around Sawston, Cambridge and surrounding areas.</p>
+                </div>
+
+                <div class="booking-info-item">
+                    <h3>Airport Transfers</h3>
+                    <p>Enquire about transport to and from airports.</p>
+                </div>
+
+                <div class="booking-info-item">
+                    <h3>Railway Transfers</h3>
+                    <p>Arrange collection and drop-off at railway stations.</p>
+                </div>
+
+                <div class="booking-info-item">
+                    <h3>Business Travel</h3>
+                    <p>Get in touch about transport for business journeys.</p>
+                </div>
+
+                <div class="booking-contact">
+                    <p>Prefer to speak to us?</p>
+                    <p><a href="tel:07364232492">07364 232492</a></p>
+                    <p><a href="mailto:comfycab2026@gmail.com">comfycab2026@gmail.com</a></p>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                <span class="logo-icon">C</span>
+                <span>COMFY <strong>CAB</strong></span>
+            </a>
+
+            <p>Local Rides. Reliable Transfers.</p>
+
+            <p class="copyright">
+                © <span id="year"></span> Comfy Cab. All rights reserved.
+            </p>
+
+        </div>
+    </footer>
+
+
+<script src="script.js"></script>
+
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    document.getElementById("date").min =
+        new Date().toISOString().split("T")[0];
+</script>
+
+</body>
+</html>
+

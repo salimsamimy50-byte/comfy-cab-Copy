@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Comfy Cab</title>
+    <meta name="description" content="Thank you for contacting Comfy Cab. Your journey enquiry has been received.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">Comfy<span>Cab</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Our Services</a>
+            <a href="index.html#about">About Us</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="booking.html" class="nav-book">Book a Journey</a>
+        </nav>
+    </div>
+</header>
+
+<main class="thank-you-section">
+    <div class="thank-you-card">
+
+        <div class="success-icon">✓</div>
+
+        <p class="section-tag">ENQUIRY RECEIVED</p>
+
+        <h1>Thank You!</h1>
+
+        <p class="thank-you-message">
+            Your journey enquiry has been successfully sent to Comfy Cab.
+        </p>
+
+        <p>
+            We'll review your details and contact you to discuss your journey
+            and provide a price.
+        </p>
+
+        <div class="booking-notice">
+            <strong>Please note:</strong>
+            Your journey is not yet confirmed. Your booking will only be
+            confirmed once we have contacted you and agreed the details.
+        </div>
+
+        <a href="index.html" class="btn btn-primary">Back to Homepage</a>
+
+        <p class="contact-reminder">
+            Need to speak to us?
+            <br>
+            <a href="tel:07364232492">07364 232492</a>
+        </p>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© <span id="year"></span> Comfy Cab. All rights reserved.</p>
+        <p>Local Rides. Reliable Transfers.</p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
