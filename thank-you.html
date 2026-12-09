@@ -1,77 +1,473 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thank You | Comfy Cab</title>
-    <meta name="description" content="Thank you for contacting Comfy Cab. Your journey enquiry has been received.">
-    <link rel="stylesheet" href="style.css">
+
+    <title>Thank You | Comfy Cab Cambridge</title>
+
+    <meta name="description" content="Your journey enquiry has been received by Comfy Cab. We'll be in touch shortly.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F4F6F8;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #101F32;
+        }
+
+        .thank-you-header {
+            min-height: 75px;
+        }
+
+        /* MAIN SECTION */
+
+        .thank-you-section {
+            min-height: 78vh;
+            padding: 85px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(242,140,40,0.08), transparent 28%),
+                radial-gradient(circle at 85% 80%, rgba(31,58,95,0.08), transparent 30%),
+                #F4F6F8;
+        }
+
+        .thank-you-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 650px;
+            padding: 55px 55px 45px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 18px 55px rgba(16,31,50,0.09);
+            border: 1px solid #E9EDF2;
+            animation: cardAppear 0.7s ease forwards;
+        }
+
+        /* SUCCESS ICON */
+
+        .success-icon {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #FFF1E3;
+            color: #F28C28;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 43px;
+            font-weight: 700;
+            border: 7px solid #FFF8F1;
+            box-shadow: 0 5px 20px rgba(242,140,40,0.12);
+        }
+
+        /* TEXT */
+
+        .section-tag {
+            display: inline-block;
+            color: #D97A1B;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .thank-you-card h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(38px, 6vw, 52px);
+            color: #172D49;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .thank-you-card h1 span {
+            color: #F28C28;
+        }
+
+        .thank-you-message {
+            font-size: 18px;
+            font-weight: 600;
+            color: #172D49;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .thank-you-description {
+            color: #667085;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 490px;
+            margin: 0 auto 30px;
+        }
+
+        /* NEXT STEPS */
+
+        .next-step {
+            background: #F7F9FB;
+            border: 1px solid #E8EDF3;
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        .next-step-icon {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: #EAF0F7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #172D49;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .next-step h3 {
+            color: #172D49;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .next-step p {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* IMPORTANT NOTICE */
+
+        .booking-notice {
+            background: #FFF8F0;
+            border: 1px solid #F9DFC3;
+            border-left: 4px solid #F28C28;
+            border-radius: 9px;
+            padding: 18px 20px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .booking-notice strong {
+            display: block;
+            color: #A9570D;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .booking-notice p {
+            color: #76502F;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* BUTTONS */
+
+        .thank-you-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .thank-you-buttons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 14px 25px;
+            border-radius: 7px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .home-button {
+            background: #F28C28;
+            color: white;
+        }
+
+        .home-button:hover {
+            background: #D97A1B;
+            transform: translateY(-2px);
+        }
+
+        .call-button {
+            background: #172D49;
+            color: white;
+        }
+
+        .call-button:hover {
+            background: #243F5F;
+            transform: translateY(-2px);
+        }
+
+        /* CONTACT */
+
+        .contact-reminder {
+            margin-top: 30px;
+            padding-top: 23px;
+            border-top: 1px solid #E9EDF2;
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .contact-reminder a {
+            display: inline-block;
+            margin-top: 7px;
+            color: #172D49;
+            font-size: 20px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+
+        .thank-you-footer {
+            background: #101F32;
+            color: #D3DCE6;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .thank-you-footer p {
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .thank-you-footer p + p {
+            color: #F28C28;
+            margin-top: 4px;
+        }
+
+        /* ANIMATION */
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .thank-you-section {
+                padding: 45px 15px;
+                min-height: auto;
+            }
+
+            .thank-you-card {
+                padding: 38px 22px 30px;
+                border-radius: 15px;
+            }
+
+            .success-icon {
+                width: 76px;
+                height: 76px;
+                font-size: 36px;
+            }
+
+            .thank-you-message {
+                font-size: 16px;
+            }
+
+            .next-step {
+                padding: 17px;
+            }
+
+            .thank-you-buttons {
+                flex-direction: column;
+            }
+
+            .thank-you-buttons a {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .thank-you-card {
+                animation: none;
+            }
+
+            .thank-you-buttons a {
+                transition: none;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<header class="header">
-    <div class="container nav-container">
-        <a href="index.html" class="logo">Comfy<span>Cab</span></a>
+    <!-- HEADER -->
 
-        <nav class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="index.html#services">Our Services</a>
-            <a href="index.html#about">About Us</a>
-            <a href="index.html#contact">Contact</a>
-            <a href="booking.html" class="nav-book">Book a Journey</a>
-        </nav>
-    </div>
-</header>
+    <header class="header">
+        <div class="container nav-container">
 
-<main class="thank-you-section">
-    <div class="thank-you-card">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">C</span>
+                <span>COMFY <strong>CAB</strong></span>
+            </a>
 
-        <div class="success-icon">✓</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Our Services</a>
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="booking.html" class="nav-book">Book a Journey</a>
+            </nav>
 
-        <p class="section-tag">ENQUIRY RECEIVED</p>
+        </div>
+    </header>
 
-        <h1>Thank You!</h1>
 
-        <p class="thank-you-message">
-            Your journey enquiry has been successfully sent to Comfy Cab.
-        </p>
+    <!-- THANK YOU CONTENT -->
 
-        <p>
-            We'll review your details and contact you to discuss your journey
-            and provide a price.
-        </p>
+    <main class="thank-you-section">
 
-        <div class="booking-notice">
-            <strong>Please note:</strong>
-            Your journey is not yet confirmed. Your booking will only be
-            confirmed once we have contacted you and agreed the details.
+        <div class="thank-you-card">
+
+            <div class="success-icon">✓</div>
+
+            <p class="section-tag">ENQUIRY RECEIVED</p>
+
+            <h1>Thank <span>You!</span></h1>
+
+            <p class="thank-you-message">
+                Your journey enquiry has been successfully sent to Comfy Cab.
+            </p>
+
+            <p class="thank-you-description">
+                Thank you for choosing Comfy Cab. We'll review your details
+                and contact you to discuss your journey and provide a price.
+            </p>
+
+
+            <!-- WHAT HAPPENS NEXT -->
+
+            <div class="next-step">
+
+                <div class="next-step-icon">✓</div>
+
+                <div>
+                    <h3>What happens next?</h3>
+
+                    <p>
+                        We'll review your journey details and get in touch
+                        to discuss availability, arrangements and pricing.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING NOTICE -->
+
+            <div class="booking-notice">
+
+                <strong>Important: Your journey is not yet confirmed</strong>
+
+                <p>
+                    This is an enquiry only. Your journey will only be
+                    confirmed once we have contacted you and agreed
+                    the details and price.
+                </p>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="thank-you-buttons">
+
+                <a href="index.html" class="home-button">
+                    ← Back to Homepage
+                </a>
+
+                <a href="tel:07364232492" class="call-button">
+                    Call Comfy Cab
+                </a>
+
+            </div>
+
+
+            <!-- CONTACT DETAILS -->
+
+            <div class="contact-reminder">
+
+                Need to speak to us?
+
+                <br>
+
+                <a href="tel:07364232492">
+                    07364 232492
+                </a>
+
+            </div>
+
         </div>
 
-        <a href="index.html" class="btn btn-primary">Back to Homepage</a>
+    </main>
 
-        <p class="contact-reminder">
-            Need to speak to us?
-            <br>
-            <a href="tel:07364232492">07364 232492</a>
-        </p>
 
-    </div>
-</main>
+    <!-- FOOTER -->
 
-<footer class="footer">
-    <div class="container">
-        <p>© <span id="year"></span> Comfy Cab. All rights reserved.</p>
-        <p>Local Rides. Reliable Transfers.</p>
-    </div>
-</footer>
+    <footer class="thank-you-footer">
 
-<script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-</script>
+        <div class="container">
+
+            <p>
+                © <span id="year"></span> Comfy Cab. All rights reserved.
+            </p>
+
+            <p>
+                Local Rides. Reliable Transfers.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
 
 </body>
 </html>

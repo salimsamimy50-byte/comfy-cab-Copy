@@ -125,6 +125,18 @@
             margin-top: 8px;
         }
 
+        .booking-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        #form-status {
+            margin-top: 15px;
+            color: #B42318;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
         .booking-info-card {
             background: #172D49;
             color: white;
@@ -260,8 +272,9 @@
                     We'll contact you to discuss your journey and price.
                 </p>
 
-                <form id="booking-form" action="https://formspree.io/f/xljngeyn" method="POST">
-    <input type="hidden" name="_next" value="https://YOUR-WEBSITE-ADDRESS/thank-you.html">
+                <form id="booking-form"
+                    action="https://formspree.io/f/xljngeyn"
+                    method="POST">
 
                     <div class="form-grid">
 
@@ -358,6 +371,8 @@
 
                     </div>
 
+                    <div id="form-status" role="status" aria-live="polite"></div>
+
                     <button type="submit" class="btn btn-orange booking-submit">
                         Send Booking Enquiry →
                     </button>
@@ -435,16 +450,68 @@
     </footer>
 
 
-<script src="script.js"></script>
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
 
-<script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+    <script>
+        // Update copyright year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
 
-    document.getElementById("date").min =
-        new Date().toISOString().split("T")[0];
-</script>
+        // Prevent customers from selecting a date in the past
+        document.getElementById("date").min =
+            new Date().toISOString().split("T")[0];
+
+        // Handle booking form submission
+        const bookingForm = document.getElementById("booking-form");
+        const formStatus = document.getElementById("form-status");
+        const submitButton = bookingForm.querySelector("button[type='submit']");
+
+        bookingForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+            formStatus.textContent = "";
+
+            try {
+
+                const response = await fetch(bookingForm.action, {
+                    method: "POST",
+                    body: new FormData(bookingForm),
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (response.ok) {
+
+                    // Redirect after successful submission
+                    window.location.href = "thank-you.html";
+
+                } else {
+
+                    formStatus.textContent =
+                        "Sorry, there was a problem sending your enquiry. Please try again or call us.";
+
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Send Booking Enquiry →";
+
+                }
+
+            } catch (error) {
+
+                formStatus.textContent =
+                    "Unable to send your enquiry. Please check your internet connection and try again.";
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Send Booking Enquiry →";
+
+            }
+
+        });
+    </script>
 
 </body>
 </html>
-
